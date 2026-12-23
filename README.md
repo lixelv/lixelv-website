@@ -11,10 +11,27 @@ The server does two things the page cannot do alone:
 
 ```bash
 cp .env.example .env        # then put your OpenRouter key in it
-docker compose up -d --build
+docker compose -f docker-compose.prod.yaml up -d --build
 ```
 
-Open http://localhost:8000. Use `PORT=9000 docker compose up -d --build` for another port.
+Open http://localhost:8000. Put `PORT=9000` in front of the command for another port.
+
+### While working on the code
+
+```bash
+docker compose -f docker-compose.dev.yaml up -d --build
+```
+
+Open http://localhost:8081 (`DEV_PORT` changes the port). The repository is mounted into the container and every saved change shows up by itself:
+
+| Changed | What happens |
+|---|---|
+| `site/**/*.css` | the style sheet is swapped in place, the page keeps its state |
+| the rest of `site/` | open pages reload |
+| `server/`, `dev/`, `.env` | the server restarts, then open pages reload |
+| `requirements.txt` | the packages are installed, then the same |
+
+The Polycode demo needs a secure context, so from another computer open the site through a tunnel (`ssh -N -L 8081:localhost:8081 user@host`), not by its IP address.
 
 Without Docker:
 
@@ -64,6 +81,9 @@ server/
   prompt.md          system prompt for the chat
   guide.md           added to the prompt for a guide: how to present and pace
   tools.json         the tools the chat model may call (OpenAI function format)
+dev/
+  server.py          development only: restarts the server, reloads open pages
+  livereload.js      the page's side of it
 site/
   index.html
   404.html

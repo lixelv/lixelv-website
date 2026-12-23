@@ -1,0 +1,34 @@
+# Development: the repository is mounted, every saved change is applied at once.
+#
+#   docker compose -f docker-compose.dev.yaml up -d --build
+#
+#   site/**/*.css               swapped in the open page, without a reload
+#   the rest of site/           open pages reload
+#   server/, dev/, .env         the server restarts, then open pages reload
+#   requirements.txt            packages are installed, then the same
+#
+# Port 8081, or DEV_PORT. The Polycode demo needs a secure context (HTTPS or localhost).
+# From another machine:
+#
+#   ssh -N -L 8081:localhost:8081 user@host     # http://localhost:8081
+name: lixelv-website-dev
+
+services:
+  web:
+    build: .
+    command: ["python", "-m", "dev.server"]
+    user: root                 # may install packages when requirements.txt changes
+    init: true
+    environment:
+      DATA_DIR: /data
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "${DEV_PORT:-8081}:8000"
+    volumes:
+      - .:/app                 # .env is read from here too, so its changes apply without a restart
+      - chat-data:/data
+    restart: unless-stopped
+
+volumes:
+  chat-data:

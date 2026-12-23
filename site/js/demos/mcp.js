@@ -105,20 +105,27 @@ async function scrollToY(top) {
   }
   await wait(120);
 }
+const bar = () => $('#nav').offsetHeight;      // the fixed menu covers this much of the top
 /** Scrolls so that card i has just reached its sticky position and covers the ones before it. */
 async function showCard(i) {
   const card = cards[i];
-  if (narrow()) return scrollToY($('.viz', card).getBoundingClientRect().top + scrollY - 12);
+  if (narrow()) return scrollToY($('.viz', card).getBoundingClientRect().top + scrollY - bar() - 12);
   const gap = parseFloat(getComputedStyle(cardsEl).rowGap) || 0;
   const natural = cardsEl.getBoundingClientRect().top + scrollY + i * (card.offsetHeight + gap);
-  await scrollToY(natural - (56 + i * 12) + 1);   // 56 + n * 12: the cards' sticky offsets in style.css
+  await scrollToY(natural - parseFloat(getComputedStyle(card).top) + 1);   // top: the card's sticky offset
 }
+// The index above the cards. The cards are sticky, so the browser's own jump would miss the ones already stuck.
+$$('.index a').forEach((a, i) => a.addEventListener('click', e => {
+  if (narrow() || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); showCard(i);
+}));
 /** On a phone the pinned chat takes the lower part of the screen: keep the target above it. */
 async function reveal(el) {
   if (!narrow()) return;
   const r = el.getBoundingClientRect(), floor = (pinned ? dock.getBoundingClientRect().top : innerHeight) - 12;
-  if (r.top < 12) await scrollToY(scrollY + r.top - 24);
-  else if (r.bottom > floor) await scrollToY(scrollY + Math.min(r.top - 24, r.bottom - floor));
+  const roof = bar() + 12;
+  if (r.top < roof) await scrollToY(scrollY + r.top - roof - 12);
+  else if (r.bottom > floor) await scrollToY(scrollY + Math.min(r.top - roof - 12, r.bottom - floor));
 }
 
 /* ---------- the cursor ---------- */

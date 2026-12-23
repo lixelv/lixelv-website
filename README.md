@@ -89,7 +89,7 @@ site/
   404.html
   css/style.css      page styles and design tokens
   css/demos.css      styles of the interactive demos
-  js/main.js         theme, pixel-field hero, scroll effects
+  js/main.js         theme, pixel-field hero, dotted section titles, menu, scroll effects
   js/util.js         helpers shared by the demos
   js/demos/
     controlhub.js    mini dashboard: pick a script, pick computers, run

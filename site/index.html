@@ -82,18 +82,28 @@
 <body>
 <div id="bar" aria-hidden="true"></div>
 
+<!-- The projects' signs: 9 x 9 pixels each, the same material as the name in the hero. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-omnixon" viewBox="0 0 8.8 8.8"><path d="M0 0h.8v.8h-.8zM1 0h.8v.8h-.8zM7 0h.8v.8h-.8zM8 0h.8v.8h-.8zM0 1h.8v.8h-.8zM1 1h.8v.8h-.8zM7 1h.8v.8h-.8zM8 1h.8v.8h-.8zM2 2h.8v.8h-.8zM6 2h.8v.8h-.8zM3 3h.8v.8h-.8zM4 3h.8v.8h-.8zM5 3h.8v.8h-.8zM3 4h.8v.8h-.8zM4 4h.8v.8h-.8zM5 4h.8v.8h-.8zM3 5h.8v.8h-.8zM4 5h.8v.8h-.8zM5 5h.8v.8h-.8zM2 6h.8v.8h-.8zM6 6h.8v.8h-.8zM0 7h.8v.8h-.8zM1 7h.8v.8h-.8zM7 7h.8v.8h-.8zM8 7h.8v.8h-.8zM0 8h.8v.8h-.8zM1 8h.8v.8h-.8zM7 8h.8v.8h-.8zM8 8h.8v.8h-.8z"/></symbol>
+  <symbol id="g-controlhub" viewBox="0 0 8.8 8.8"><path d="M0 0h.8v.8h-.8zM1 0h.8v.8h-.8zM2 0h.8v.8h-.8zM3 0h.8v.8h-.8zM5 0h.8v.8h-.8zM6 0h.8v.8h-.8zM7 0h.8v.8h-.8zM8 0h.8v.8h-.8zM0 1h.8v.8h-.8zM3 1h.8v.8h-.8zM5 1h.8v.8h-.8zM8 1h.8v.8h-.8zM0 2h.8v.8h-.8zM3 2h.8v.8h-.8zM5 2h.8v.8h-.8zM8 2h.8v.8h-.8zM0 3h.8v.8h-.8zM1 3h.8v.8h-.8zM2 3h.8v.8h-.8zM3 3h.8v.8h-.8zM5 3h.8v.8h-.8zM6 3h.8v.8h-.8zM7 3h.8v.8h-.8zM8 3h.8v.8h-.8zM0 5h.8v.8h-.8zM1 5h.8v.8h-.8zM2 5h.8v.8h-.8zM3 5h.8v.8h-.8zM5 5h.8v.8h-.8zM6 5h.8v.8h-.8zM7 5h.8v.8h-.8zM8 5h.8v.8h-.8zM0 6h.8v.8h-.8zM3 6h.8v.8h-.8zM5 6h.8v.8h-.8zM6 6h.8v.8h-.8zM7 6h.8v.8h-.8zM8 6h.8v.8h-.8zM0 7h.8v.8h-.8zM3 7h.8v.8h-.8zM5 7h.8v.8h-.8zM6 7h.8v.8h-.8zM7 7h.8v.8h-.8zM8 7h.8v.8h-.8zM0 8h.8v.8h-.8zM1 8h.8v.8h-.8zM2 8h.8v.8h-.8zM3 8h.8v.8h-.8zM5 8h.8v.8h-.8zM6 8h.8v.8h-.8zM7 8h.8v.8h-.8zM8 8h.8v.8h-.8z"/></symbol>
+  <symbol id="g-polycode" viewBox="0 0 8.8 8.8"><path d="M0 0h.8v.8h-.8zM1 0h.8v.8h-.8zM1 1h.8v.8h-.8zM2 1h.8v.8h-.8zM2 2h.8v.8h-.8zM3 2h.8v.8h-.8zM3 3h.8v.8h-.8zM4 3h.8v.8h-.8zM2 4h.8v.8h-.8zM3 4h.8v.8h-.8zM1 5h.8v.8h-.8zM2 5h.8v.8h-.8zM0 6h.8v.8h-.8zM1 6h.8v.8h-.8zM4 8h.8v.8h-.8zM5 8h.8v.8h-.8zM6 8h.8v.8h-.8zM7 8h.8v.8h-.8zM8 8h.8v.8h-.8z"/></symbol>
+  <symbol id="g-glasschat" viewBox="0 0 8.8 8.8"><path d="M1 0h.8v.8h-.8zM2 0h.8v.8h-.8zM3 0h.8v.8h-.8zM4 0h.8v.8h-.8zM5 0h.8v.8h-.8zM6 0h.8v.8h-.8zM7 0h.8v.8h-.8zM0 1h.8v.8h-.8zM8 1h.8v.8h-.8zM0 2h.8v.8h-.8zM2 2h.8v.8h-.8zM4 2h.8v.8h-.8zM6 2h.8v.8h-.8zM8 2h.8v.8h-.8zM0 3h.8v.8h-.8zM8 3h.8v.8h-.8zM0 4h.8v.8h-.8zM8 4h.8v.8h-.8zM1 5h.8v.8h-.8zM2 5h.8v.8h-.8zM3 5h.8v.8h-.8zM4 5h.8v.8h-.8zM5 5h.8v.8h-.8zM6 5h.8v.8h-.8zM7 5h.8v.8h-.8zM2 6h.8v.8h-.8zM3 6h.8v.8h-.8zM2 7h.8v.8h-.8z"/></symbol>
+  <symbol id="g-ionet" viewBox="0 0 8.8 8.8"><path d="M3 0h.8v.8h-.8zM4 0h.8v.8h-.8zM5 0h.8v.8h-.8zM2 1h.8v.8h-.8zM6 1h.8v.8h-.8zM2 2h.8v.8h-.8zM6 2h.8v.8h-.8zM1 3h.8v.8h-.8zM2 3h.8v.8h-.8zM3 3h.8v.8h-.8zM4 3h.8v.8h-.8zM5 3h.8v.8h-.8zM6 3h.8v.8h-.8zM7 3h.8v.8h-.8zM1 4h.8v.8h-.8zM2 4h.8v.8h-.8zM3 4h.8v.8h-.8zM4 4h.8v.8h-.8zM5 4h.8v.8h-.8zM6 4h.8v.8h-.8zM7 4h.8v.8h-.8zM1 5h.8v.8h-.8zM2 5h.8v.8h-.8zM3 5h.8v.8h-.8zM5 5h.8v.8h-.8zM6 5h.8v.8h-.8zM7 5h.8v.8h-.8zM1 6h.8v.8h-.8zM2 6h.8v.8h-.8zM3 6h.8v.8h-.8zM5 6h.8v.8h-.8zM6 6h.8v.8h-.8zM7 6h.8v.8h-.8zM1 7h.8v.8h-.8zM2 7h.8v.8h-.8zM3 7h.8v.8h-.8zM4 7h.8v.8h-.8zM5 7h.8v.8h-.8zM6 7h.8v.8h-.8zM7 7h.8v.8h-.8z"/></symbol>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top"><span class="px"></span>lixelv</a>
+  <div class="links">
+    <a href="#stack" class="hide-s">Stack</a>
+    <a href="#work">Work</a>
+    <a href="#path">Path</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Light</button>
+  </div>
+</nav>
+
 <header class="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
-  <nav aria-label="Main">
-    <a class="brand" href="#top"><span class="px"></span>lixelv</a>
-    <div class="links">
-      <a href="#stack" class="hide-s">Stack</a>
-      <a href="#work">Work</a>
-      <a href="#path" class="hide-s">Path</a>
-      <a href="#contact">Contact</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Light</button>
-    </div>
-  </nav>
   <h1 class="sr">lixelv</h1>
   <div class="hero-foot">
     <p>Backend and systems developer. <span>LLM applications and agent platforms, Python, Go, C++.</span></p>
@@ -112,7 +122,7 @@
   </section>
 
   <section id="stack" class="stack">
-    <h2 class="mono label rv"><span class="px"></span><span data-scramble>Stack</span></h2>
+    <h2 class="band"><span>Stack</span></h2>
     <!-- The one copy screen readers get. The rows below are the picture of it: main.js repeats them
          to loop the marquee, and every repeat is aria-hidden like the rows themselves. -->
     <ul class="sr"><li>Python</li><li>Go</li><li>C++</li><li>TypeScript</li><li>SvelteKit</li><li>Swift</li><li>FastAPI</li><li>Docker</li><li>PostgreSQL</li><li>Redis</li><li>Nginx</li><li>JavaScript</li><li>Automation</li></ul>
@@ -123,13 +133,20 @@
   </section>
 
   <section id="work">
-    <h2 class="mono label rv"><span class="px"></span><span data-scramble>Work</span></h2>
+    <h2 class="band"><span>Work</span></h2>
+    <ul class="index">
+      <li><a href="#omnixon"><svg class="glyph" aria-hidden="true"><use href="#g-omnixon"/></svg><b>Omnixon</b><span>AI agent platform</span></a></li>
+      <li><a href="#controlhub"><svg class="glyph" aria-hidden="true"><use href="#g-controlhub"/></svg><b>ControlHub</b><span>Many computers, one place</span></a></li>
+      <li><a href="#polycode"><svg class="glyph" aria-hidden="true"><use href="#g-polycode"/></svg><b>Polycode</b><span>Web IDE for learning</span></a></li>
+      <li><a href="#glasschat"><svg class="glyph" aria-hidden="true"><use href="#g-glasschat"/></svg><b>GlassChat</b><span>AI chat for Mac</span></a></li>
+      <li><a href="#ionet"><svg class="glyph" aria-hidden="true"><use href="#g-ionet"/></svg><b>Ionet</b><span>C++ networking</span></a></li>
+    </ul>
     <div class="cards">
 
-      <article class="card" style="--n:0" data-card="omnixon">
+      <article class="card" id="omnixon" style="--n:0" data-card="omnixon">
         <div class="card-info">
           <div>
-            <span class="mono">01 / 05</span>
+            <div class="card-top"><svg class="glyph" aria-hidden="true"><use href="#g-omnixon"/></svg><span class="mono">01 / 05</span></div>
             <h3>Omnixon</h3>
             <p>A platform for AI agents that run in the cloud and are reached through an HTTP API. A solo project created for company internal usage. Agents can use external MCP servers, the whole system is reachable over MCP, and it supports A2A and RAG.</p>
             <div class="tags"><span>AI agents</span><span>HTTP API</span><span>Cloud</span></div>
@@ -180,10 +197,10 @@
         </div>
       </article>
 
-      <article class="card" style="--n:1" data-card="controlhub">
+      <article class="card" id="controlhub" style="--n:1" data-card="controlhub">
         <div class="card-info">
           <div>
-            <span class="mono">02 / 05</span>
+            <div class="card-top"><svg class="glyph" aria-hidden="true"><use href="#g-controlhub"/></svg><span class="mono">02 / 05</span></div>
             <h3>ControlHub</h3>
             <p>A SaaS platform for managing many computers from one place. Write a Python script in the dashboard, pick the machines, and a client on each one runs it and reports back. Supports OAuth2 sign-in.</p>
             <div class="tags"><span>SvelteKit</span><span>PocketBase, Go</span><span>Python</span></div>
@@ -210,10 +227,10 @@
         </div>
       </article>
 
-      <article class="card" style="--n:2" data-card="polycode">
+      <article class="card" id="polycode" style="--n:2" data-card="polycode">
         <div class="card-info">
           <div>
-            <span class="mono">03 / 05</span>
+            <div class="card-top"><svg class="glyph" aria-hidden="true"><use href="#g-polycode"/></svg><span class="mono">03 / 05</span></div>
             <h3>Polycode</h3>
             <p>A web IDE for learning Python and C++. Code runs in the browser through WebAssembly, never on a server, and live sessions sync peer to peer over WebRTC. Tests check your code as you write it.</p>
             <div class="tags"><span>TypeScript</span><span>Go</span><span>WebAssembly</span><span>WebRTC</span></div>
@@ -242,10 +259,10 @@
         </div>
       </article>
 
-      <article class="card" style="--n:3" data-card="glasschat">
+      <article class="card" id="glasschat" style="--n:3" data-card="glasschat">
         <div class="card-info">
           <div>
-            <span class="mono">04 / 05</span>
+            <div class="card-top"><svg class="glyph" aria-hidden="true"><use href="#g-glasschat"/></svg><span class="mono">04 / 05</span></div>
             <h3>GlassChat</h3>
             <p>A native AI chat app for Mac, built with SwiftUI and Liquid Glass. Bring your own API key, pick a model, and connect MCP tools.</p>
             <div class="tags"><span>Swift</span><span>SwiftUI</span><span>MCP</span></div>
@@ -278,10 +295,10 @@
         </div>
       </article>
 
-      <article class="card" style="--n:4" data-card="ionet">
+      <article class="card" id="ionet" style="--n:4" data-card="ionet">
         <div class="card-info">
           <div>
-            <span class="mono">05 / 05</span>
+            <div class="card-top"><svg class="glyph" aria-hidden="true"><use href="#g-ionet"/></svg><span class="mono">05 / 05</span></div>
             <h3>Ionet</h3>
             <p>A header-only C++ networking library for TCP apps: binary serialization, an ECDH handshake on Curve25519 and ChaCha20 encryption, with zero external dependencies.</p>
             <div class="tags"><span>C++23</span><span>TCP</span><span>ECDH</span><span>ChaCha20</span></div>
@@ -339,7 +356,7 @@
   </section>
 
   <section id="path">
-    <h2 class="mono label rv"><span class="px"></span><span data-scramble>Path</span></h2>
+    <h2 class="band"><span>Path</span></h2>
     <ol class="path" id="pathlist">
       <div class="rail" aria-hidden="true"><b></b></div>
       <li><span class="mono">2023</span><h3>First commits</h3><p>Joined GitHub in May and started with Python.</p></li>
@@ -350,7 +367,7 @@
   </section>
 
   <section id="contact" class="contact">
-    <h2 class="mono label rv"><span class="px"></span><span data-scramble>Contact</span></h2>
+    <h2 class="band"><span>Contact</span></h2>
     <p class="open rv">Open to backend and LLM platform work.</p>
     <a class="big rv" href="https://github.com/lixelv" target="_blank" rel="noopener" aria-label="github.com/lixelv"><span class="big-t" aria-hidden="true">github.com/lixelv</span><span aria-hidden="true">↗</span></a>
     <ul class="reach rv">
@@ -359,11 +376,6 @@
     </ul>
     <footer class="mono">
       <span>© 2026 lixelv</span>
-      <span class="foot-links">
-        <a href="mailto:i@lixelv.com">i@lixelv.com</a>
-        <a href="https://t.me/lixelv" target="_blank" rel="noopener">t.me/lixelv ↗</a>
-        <a href="https://github.com/lixelv" target="_blank" rel="noopener">github.com/lixelv ↗</a>
-      </span>
       <a href="#top">Back to top ↑</a>
     </footer>
   </section>

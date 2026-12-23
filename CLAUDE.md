@@ -5,8 +5,12 @@ Personal portfolio: a static front end (`site/`, no build step, no framework) se
 ## Run
 
 ```bash
-uv run --with-requirements requirements.txt uvicorn server.main:app --port 8765
+docker compose -f docker-compose.dev.yaml up -d --build    # development, port 8081 (DEV_PORT), live reload
+docker compose -f docker-compose.prod.yaml up -d --build   # production, port 8000 (PORT)
+uv run --with-requirements requirements.txt uvicorn server.main:app --port 8765   # without Docker
 ```
+
+Development mounts the repository and runs `dev/server.py`: it restarts the app when `server/`, `dev/`, `.env` or `requirements.txt` change and tells open pages about changes in `site/` (a style sheet is swapped in place, anything else reloads the page). The live reload script is added to HTML on the way out; `server/` knows nothing about it and the production image has no `dev/`. There is no default compose file: always pass `-f`.
 
 Without `OPENROUTER_API_KEY` the site works and the chat says it is off (the "Tour" chip still runs the tools without a model). There are no tests or linters: check JS with `node --check`, and look at changes in a real browser.
 
@@ -27,6 +31,15 @@ Without `OPENROUTER_API_KEY` the site works and the chat says it is off (the "To
 - `/api/chat` streams JSON lines (`text`, `tool_call`, `done`). Follow-ups after tool calls are free but need the single-use signed `turn` token from the previous answer (max 6 extra model calls per message, 4 min TTL). The token key is in memory, so a server restart ends turns in flight.
 - Tool results and everything from the page are untrusted input; `check_messages` validates the conversation on the server.
 - The GlassChat **card description** in `index.html` is deliberately untouched; the MCP blurb lives in the chat's welcome message (`glasschat.js`).
+
+## Look
+
+- The material of the page is the **dot field**: the name in the hero, the dots behind the demos, and the section titles (`.band`), all in `js/main.js`. A title is a real `h2`; `dotField(host, word)` measures its letters, draws them in dots and makes the letters transparent, so without the script the plain title stays. The projects' signs are 9 x 9 pixel symbols (`#g-<card>`) in the sprite at the top of `index.html`, used in the index and in the cards.
+- The menu (`.nav`, height `--bar`) is fixed and outside the hero. Whatever scrolls something to the top must leave room for it: `bar()` in `mcp.js`, `scroll-margin-top` on the cards.
+- The cards are sticky, so a plain anchor jump misses a card that is already stuck. Use `showCard` in `mcp.js` (it reads the sticky offset from the computed `top`).
+- `--veil` is what a covered card fades towards, `--dots` how strong the dots behind the demos are; both differ between the themes.
+- Path is a row of four from 960px up and a column below; `--p` on `.path` is its progress in both.
+- The demos grow in roomy cards (from 1240 x 800, the "roomy card" block of `demos.css`); the card height is capped at 660px, so check that ControlHub, the tallest demo, still fits.
 
 ## Conventions
 

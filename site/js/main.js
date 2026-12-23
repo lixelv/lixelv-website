@@ -262,14 +262,16 @@
   });
   const limit = (promise, ms) => Promise.race([promise, new Promise(r => setTimeout(r, ms))]);
   const styled = Promise.all($$('link[rel="stylesheet"]').map(l => l.href.startsWith(location.origin) ? sheet(l) : limit(sheet(l), 1200)));
-  styled
+  const ready = styled
     .then(() => limit(document.fonts && document.fonts.load ? document.fonts.load('800 100px Geist') : null, 1200))
     .then(boot, boot);
 
-  /* ---------- the dots behind each demo: the hero's field, calmed down ---------- */
+  /* ---------- the dots behind each demo and in the section titles: the hero's field, calmed down ---------- */
   // Same springs, no shimmer, no clicks: the dots only step aside for the pointer and drift back.
-  function dotField(host) {
-    const GAP = 18, R = 78, R2 = R * R, c = document.createElement('canvas'), g = c.getContext('2d');
+  // With `word` (the element that holds a title) the dots under its letters are large: the title is drawn in them.
+  function dotField(host, word) {
+    let GAP = 18, big = null, haze;                  // big: 1 for a dot that belongs to a letter; haze: size of the others
+    const R = 78, R2 = R * R, c = document.createElement('canvas'), g = c.getContext('2d');
     c.className = 'dots'; c.setAttribute('aria-hidden', 'true'); host.prepend(c);
     let w = 0, h = 0, m = 0, fx, fy, px, py, qx, qy, ux, uy, ptx = -9999, pty = -9999, lpx = -9999, lpy = -9999, fr = 0, lastT = 0, ac = 0;
     function size() {
@@ -277,15 +279,53 @@
       if (!w || !h) return;
       const dpr = Math.min(devicePixelRatio || 1, 2);
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (word) GAP = Math.max(3.6, parseFloat(getComputedStyle(word).fontSize) / 21);
       const cols = Math.ceil(w / GAP), rows = Math.ceil(h / GAP);
       m = cols * rows;
+      if (word) {                                    // around the letters: a still slice of the hero's noise, thinning out to the right
+        big = letters(cols, rows); haze = new Float32Array(m);
+        for (let i = 0; i < m; i++) {
+          const k = i % cols, r = (i - k) / cols, edge = Math.min(1, (r + 1) / 5, (rows - r) / 5) * (1 - k / cols * .7);
+          haze[i] = Math.max(0, noise3(k * .055, r * .055, 7.3) + .12) * edge * GAP * .6;
+        }
+      }
       fx = new Float32Array(m); fy = new Float32Array(m); px = new Float32Array(m); py = new Float32Array(m);
       qx = new Float32Array(m); qy = new Float32Array(m); ux = new Float32Array(m); uy = new Float32Array(m);
       for (let r = 0, i = 0; r < rows; r++) for (let k = 0; k < cols; k++, i++) { fx[i] = px[i] = qx[i] = GAP / 2 + k * GAP; fy[i] = py[i] = qy[i] = GAP / 2 + r * GAP; }
       paint();
     }
+    /** Which dots the letters of the title cover. */
+    function letters(cols, rows) {
+      const S = 4, o = document.createElement('canvas'), k = S / GAP, cs = getComputedStyle(word), hit = new Uint8Array(cols * rows);
+      o.width = cols * S; o.height = rows * S;
+      const t = o.getContext('2d', { willReadFrequently: true });
+      t.scale(k, k); t.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const box = t.measureText(word.textContent), up = box.actualBoundingBoxAscent;
+      t.fillText(word.textContent, box.actualBoundingBoxLeft, (h - up) / 2 + up);
+      const img = t.getImageData(0, 0, o.width, o.height).data;
+      for (let r = 0, i = 0; r < rows; r++) for (let q = 0; q < cols; q++, i++) hit[i] = img[((r * S + 2) * o.width + q * S + 2) * 4 + 3] > 120 ? 1 : 0;
+      return hit;
+    }
+    /** The first sight of a title: its dots fly in from around their places. */
+    function scatter() {
+      if (reduce || !big) return;
+      for (let i = 0; i < m; i++) if (big[i]) { px[i] = qx[i] = fx[i] + (Math.random() - .5) * 260; py[i] = qy[i] = Math.random() * h; }
+      wake();
+    }
+    function paintTitle(a) {
+      const s = GAP * .7, thr = GAP * .45;
+      g.clearRect(0, 0, w, h);
+      for (let i = 0; i < m; i++) {
+        const ax = qx[i] + (px[i] - qx[i]) * a, ay = qy[i] + (py[i] - qy[i]) * a;
+        const moved = Math.abs(ax - fx[i]) > thr || Math.abs(ay - fy[i]) > thr, z = big[i] ? s : haze[i];
+        if (z < .5) continue;
+        g.fillStyle = moved ? cAcc : big[i] ? cFg : cDot;
+        g.fillRect(ax - z / 2, ay - z / 2, z, z);
+      }
+    }
     function paint(a = 1) {
       if (!m) return;
+      if (big) return paintTitle(a);
       g.clearRect(0, 0, w, h); g.fillStyle = cDot; g.globalAlpha = .7;
       for (let i = 0; i < m; i++) g.fillRect(qx[i] + (px[i] - qx[i]) * a - 1, qy[i] + (py[i] - qy[i]) * a - 1, 2, 2);
     }
@@ -340,31 +380,21 @@
     addEventListener('ghost:move', e => { if (e.detail) at(e.detail.x, e.detail.y); else gone(); });
     new ResizeObserver(size).observe(host);
     size();
-    return { paint };
+    return { paint, scatter };
   }
   $$('.viz').forEach(v => fields.push(dotField(v)));
+  // The titles are measured from their own letters, so they wait for the sheets and the font.
+  ready.then(() => $$('.band').forEach(b => {
+    const f = dotField(b, b.firstElementChild);
+    b.classList.add('live'); fields.push(f);
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); f.scatter(); } }, { threshold: .4 }).observe(b);
+  }));
 
-  /* ---------- scramble text ---------- */
-  const GLYPHS = '01<>/\\_-=+*#';
-  function scramble(el) {
-    if (reduce || el._busy) return;
-    const text = el.dataset.text || (el.dataset.text = el.textContent);
-    el._busy = true;
-    const began = performance.now(), dur = Math.min(900, 260 + text.length * 28);
-    (function tick(now) {
-      const k = Math.min(1, (now - began) / dur), done = Math.floor(k * text.length);
-      let out = text.slice(0, done);
-      for (let i = done; i < text.length; i++) out += text[i] === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      el.textContent = out;
-      if (k < 1) requestAnimationFrame(tick); else { el.textContent = text; el._busy = false; }
-    })(began);
-  }
-  $$('a').forEach(a => { const t = $('[data-scramble]', a); if (t) a.addEventListener('pointerenter', () => scramble(t)); });
+  /* ---------- reveal on scroll ---------- */
+  const GLYPHS = '01<>/\\_-=+*#';                    // what a displaced letter of the contact link shows
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
-    const s = e.target.matches('.label') && $('[data-scramble]', e.target);
-    if (s) scramble(s);
     if (e.target.matches('.big')) bigWave(0);
   }), { threshold: .2 });
   $$('.rv').forEach(el => io.observe(el));
@@ -452,7 +482,9 @@
       } else split(ch);
     });
   })(st);
-  const bar = $('#bar'), cards = $$('.card'), pathEl = $('#pathlist'), railFill = $('.rail b'), steps = $$('#pathlist li');
+  const bar = $('#bar'), cards = $$('.card'), pathEl = $('#pathlist'), steps = $$('#pathlist li');
+  const nav = $('#nav'), foot = $('.hero-foot'), across = matchMedia('(min-width: 960px)');   // across: the path runs left to right (style.css)
+  const tabs = $$('.links a', nav).map(a => [a, $(a.getAttribute('href'))]);
   let ticking = false;
   function onScroll() {
     ticking = false;
@@ -467,8 +499,14 @@
       c.style.setProperty('--k', k.toFixed(3));
     });
     const pr = pathEl.getBoundingClientRect(), line = vh * .62;
-    railFill.style.transform = `scaleY(${clamp((line - pr.top) / pr.height)})`;
-    steps.forEach(li => li.classList.toggle('on', reduce || li.getBoundingClientRect().top < line));
+    const p = clamp(across.matches ? (vh * .88 - pr.top) / (vh * .42) : (line - pr.top) / pr.height);
+    pathEl.style.setProperty('--p', p.toFixed(4));
+    steps.forEach((li, i) => li.classList.toggle('on', reduce || (across.matches ? p > i / steps.length : li.getBoundingClientRect().top < line)));
+    nav.classList.toggle('solid', foot.getBoundingClientRect().top < nav.offsetHeight + 12);   // before the caption slides under it
+    // The menu marks the section under the middle of the screen; the last one also when the page ends before that.
+    const end = scrollY + vh >= root.scrollHeight - 4;
+    const here = tabs.findLast(([, sec]) => sec.getBoundingClientRect().top <= vh * .5 || (end && sec.id === 'contact'));
+    tabs.forEach(t => t === here ? t[0].setAttribute('aria-current', 'true') : t[0].removeAttribute('aria-current'));
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
